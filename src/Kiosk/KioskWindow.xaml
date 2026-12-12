@@ -1,0 +1,62 @@
+<Window x:Class="Kiosk.KioskWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Kiosk" Background="{StaticResource Ink}" Foreground="{StaticResource Paper}"
+        FontFamily="{StaticResource Brand}" UseLayoutRounding="True"
+        WindowStyle="None" ResizeMode="NoResize" WindowState="Maximized" Topmost="True" ShowInTaskbar="False">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="64" Padding="14,0,18,0" BorderBrush="{StaticResource Gold}" BorderThickness="0,0,0,1">
+      <DockPanel LastChildFill="False">
+        <Button x:Name="BackButton" Style="{StaticResource Tool}" Click="OnBack" ToolTip="Wstecz" IsEnabled="False">
+          <Path Style="{StaticResource Icon}" Data="{StaticResource Icon.Back}"/>
+        </Button>
+        <Button x:Name="ForwardButton" Style="{StaticResource Tool}" Click="OnForward" ToolTip="Dalej" IsEnabled="False">
+          <Path Style="{StaticResource Icon}" Data="{StaticResource Icon.Forward}"/>
+        </Button>
+        <Button Style="{StaticResource Tool}" Click="OnRefresh" ToolTip="Odśwież">
+          <Path Style="{StaticResource Icon}" Data="{StaticResource Icon.Refresh}"/>
+        </Button>
+        <Button Style="{StaticResource Tool}" Click="OnHome" ToolTip="Strona domowa">
+          <Path Style="{StaticResource Icon}" Data="{StaticResource Icon.Home}"/>
+        </Button>
+        <Button DockPanel.Dock="Right" Style="{StaticResource Tool}" Margin="18,0,0,0" Click="OnExit" ToolTip="Wyjście">
+          <Path Style="{StaticResource Icon}" Data="{StaticResource Icon.Exit}"/>
+        </Button>
+        <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
+          <TextBlock x:Name="Time" FontSize="22" FontWeight="Bold" TextAlignment="Right"/>
+          <TextBlock x:Name="Date" FontSize="12" Foreground="{StaticResource Muted}" TextAlignment="Right"/>
+        </StackPanel>
+      </DockPanel>
+    </Border>
+
+    <!-- The browser is a native window drawn over WPF, so the notice sits in its own row above it. -->
+    <Border x:Name="Notice" DockPanel.Dock="Top" Background="{StaticResource Surface}"
+            BorderBrush="{StaticResource Line}" BorderThickness="0,0,0,1" Padding="18,10" Visibility="Collapsed">
+      <TextBlock x:Name="NoticeText" FontSize="15" Foreground="{StaticResource Gold}" HorizontalAlignment="Center"/>
+    </Border>
+
+    <Grid>
+      <Grid x:Name="BrowserHost"/>
+
+      <StackPanel x:Name="Offline" VerticalAlignment="Center" HorizontalAlignment="Center" Visibility="Collapsed">
+        <Path Data="{StaticResource Icon.WifiOff}" Stroke="{StaticResource Gold}" StrokeThickness="2"
+              StrokeStartLineCap="Round" StrokeEndLineCap="Round" Stretch="Uniform" Height="56"/>
+        <TextBlock Text="Brak połączenia ze stroną" FontSize="26" FontWeight="Bold" Margin="0,18,0,6" HorizontalAlignment="Center"/>
+        <TextBlock Text="Spróbuję ponownie za chwilę." Foreground="{StaticResource Muted}" HorizontalAlignment="Center"/>
+        <Button Content="Spróbuj teraz" Margin="0,22,0,0" HorizontalAlignment="Center" Click="OnRetry"/>
+      </StackPanel>
+
+      <Grid x:Name="ExitPanel" Background="{StaticResource Ink}" Visibility="Collapsed">
+        <StackPanel Width="340" VerticalAlignment="Center">
+          <Path Data="{StaticResource Icon.Signet}" Fill="{StaticResource GoldGradient}" Stretch="Uniform" Height="70"/>
+          <TextBlock Text="Wyjście z kiosku" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,18,0,0"/>
+          <TextBlock Style="{StaticResource Label}" Text="Hasło administratora"/>
+          <PasswordBox x:Name="ExitPassword" KeyDown="OnExitKey"/>
+          <TextBlock x:Name="ExitError" Text="Błędne hasło." Foreground="{StaticResource Danger}" Margin="0,8,0,0" Visibility="Hidden"/>
+          <Button Style="{StaticResource Primary}" Content="Zakończ kiosk" Margin="0,10,0,0" Click="OnConfirmExit"/>
+          <Button Content="Wróć do strony" Margin="0,10,0,0" Click="OnCancelExit"/>
+        </StackPanel>
+      </Grid>
+    </Grid>
+  </DockPanel>
+</Window>
