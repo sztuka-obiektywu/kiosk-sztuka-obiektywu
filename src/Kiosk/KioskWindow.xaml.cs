@@ -105,14 +105,23 @@ public partial class KioskWindow : Window
             var core = view.CoreWebView2;
             if (_settings.ClearDataOnIdle) await core.Profile.ClearBrowsingDataAsync();
             await ConfigureAsync(core);
+            view.SizeChanged += (_, _) => ApplyZoom(view);
+            core.NavigationCompleted += (_, _) => ApplyZoom(view);
 
             BackButton.IsEnabled = ForwardButton.IsEnabled = false;
             Offline.Visibility = Visibility.Collapsed;
             Browser = view;
             UpdateBrowserVisibility();
+            UpdateLayout();
+            ApplyZoom(view);
             core.Navigate(_policy.HomeUrl.AbsoluteUri);
         }
         finally { _opening = false; }
+    }
+
+    void ApplyZoom(WebView2 view)
+    {
+        if (view.ActualWidth > 0) view.ZoomFactor = PageZoom.For(view.ActualWidth, _settings.PageScale);
     }
 
     async Task ConfigureAsync(CoreWebView2 core)

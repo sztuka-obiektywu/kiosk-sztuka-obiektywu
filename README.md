@@ -15,7 +15,8 @@ Wymagany jest Microsoft Edge WebView2 Runtime (jest w Windows 11 i w zaktualizow
 ## Jak używać
 
 1. Wpisz adres strony domowej i hasło administratora kiosku.
-2. Kliknij **Uruchom kiosk**. Windows zapyta o hasło administratora komputera.
+2. Windows pyta o hasło administratora komputera raz, przy otwarciu aplikacji. Potem możesz
+   uruchamiać i zamykać kiosk bez kolejnych pytań.
 3. Żeby wyjść, kliknij ikonę wyjścia w prawym górnym rogu i podaj hasło kiosku.
 
 ## Pierwszy test na nowym laptopie

@@ -1,7 +1,7 @@
 <Window x:Class="Kiosk.SettingsWindow"
         xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
-        Title="Kiosk — Sztuka Obiektywu" Width="620" Height="820" MinWidth="480" MinHeight="500"
+        Title="Kiosk Sztuka Obiektywu" Width="620" Height="920" MinWidth="480" MinHeight="500"
         WindowStartupLocation="CenterScreen" Background="{StaticResource Ink}"
         Foreground="{StaticResource Paper}" FontFamily="{StaticResource Brand}" UseLayoutRounding="True">
   <DockPanel>
@@ -21,13 +21,8 @@
     </Border>
     <ScrollViewer VerticalScrollBarVisibility="Auto">
       <StackPanel Margin="40,32">
-        <StackPanel Orientation="Horizontal">
-          <Path Data="{StaticResource Icon.Signet}" Fill="{StaticResource GoldGradient}" Stretch="Uniform" Width="56" Height="56"/>
-          <StackPanel Margin="16,0,0,0" VerticalAlignment="Center">
-            <TextBlock Text="Kiosk" FontSize="30" FontWeight="Bold"/>
-            <TextBlock Text="SZTUKA OBIEKTYWU" FontSize="12" Foreground="{StaticResource Gold}"/>
-          </StackPanel>
-        </StackPanel>
+        <Image Source="Assets/watermark.png" Stretch="Uniform" Width="340" HorizontalAlignment="Left"
+               RenderOptions.BitmapScalingMode="HighQuality"/>
 
         <TextBlock Style="{StaticResource Label}" Text="Adres strony domowej" Margin="0,30,0,6"/>
         <TextBox x:Name="HomeUrl"/>
@@ -42,6 +37,9 @@
 
         <TextBlock Style="{StaticResource Label}" Text="Powrót na stronę domową po bezczynności (minuty, 0 = wyłączone)"/>
         <TextBox x:Name="IdleMinutes" Width="90" HorizontalAlignment="Left"/>
+
+        <TextBlock Style="{StaticResource Label}" Text="Skala strony w procentach (0 = automatycznie, widok jak na komputerze)"/>
+        <TextBox x:Name="PageScale" Width="90" HorizontalAlignment="Left"/>
 
         <CheckBox x:Name="ClearData" Content="Przy powrocie czyść ciasteczka, logowania i historię"/>
         <CheckBox x:Name="LockWindows" Content="Blokuj ustawienia Windows (poprosi o hasło administratora komputera)"/>

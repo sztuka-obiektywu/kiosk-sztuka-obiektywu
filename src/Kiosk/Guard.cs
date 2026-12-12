@@ -8,9 +8,9 @@ using Microsoft.Win32;
 namespace Kiosk;
 
 /// <summary>
-/// Runs elevated. Locks Windows for the kiosk user, waits until the kiosk lets go of the
-/// "alive" mutex (normal exit or crash) and puts everything back. After a hard power-off
-/// the scheduled task does the same at the next sign-in.
+/// Runs elevated for as long as the app is open. Locks Windows when a kiosk starts and puts
+/// everything back when it ends or when the app disappears. After a hard power-off the
+/// scheduled task does the same at the next sign-in.
 /// </summary>
 static class Guard
 {
@@ -18,30 +18,38 @@ static class Guard
     static readonly string Folder = Path.Combine(
         Environment.GetFolderPath(Environment.SpecialFolder.ProgramFiles), "KioskSztukaObiektywu");
 
-    public static int Run(string sid, string aliveName, string readyName)
+    public static int Run(string sid, string aliveName, string lockName, string unlockName, string doneName, string readyName)
     {
         try
         {
             var plan = LockPlan.For(sid);
             using var alive = MutexAcl.OpenExisting(aliveName, MutexRights.Synchronize | MutexRights.Modify);
-            using var ready = EventWaitHandleAcl.OpenExisting(readyName, EventWaitHandleRights.Modify);
+            using var lockSignal = Open(lockName);
+            using var unlockSignal = Open(unlockName);
+            using var done = Open(doneName);
+            using var ready = Open(readyName);
 
             var script = Path.Combine(Folder, $"restore-{sid}.cmd");
             var task = $"KioskSztukaObiektywu-{sid}";
-            if (File.Exists(script)) Restore(script); // leftovers from an interrupted run
 
-            var saved = plan.Select(v => v with { Previous = Read(v) }).ToList();
-            Directory.CreateDirectory(Folder);
-            File.WriteAllText(script, LockPlan.RestoreScript(sid, saved, task), Encoding.ASCII);
-            try
+            void Apply()
             {
+                if (File.Exists(script)) Restore(script); // leftovers from an interrupted run
+                var saved = plan.Select(v => v with { Previous = Read(v) }).ToList();
+                Directory.CreateDirectory(Folder);
+                File.WriteAllText(script, LockPlan.RestoreScript(sid, saved, task), Encoding.ASCII);
                 RegisterTask(task, script);
                 foreach (var v in saved) Write(v);
-                ready.Set();
-                try { alive.WaitOne(); alive.ReleaseMutex(); }
-                catch (AbandonedMutexException) { alive.ReleaseMutex(); }
             }
-            finally { Restore(script); }
+
+            void Undo()
+            {
+                if (File.Exists(script)) Restore(script);
+            }
+
+            ready.Set();
+            GuardLoop.Run(lockSignal, unlockSignal, alive, () => done.Set(), Apply, Undo);
+            try { alive.ReleaseMutex(); } catch (ApplicationException) { /* not ours */ }
             return 0;
         }
         catch (Exception e)
@@ -50,6 +58,9 @@ static class Guard
             return 1;
         }
     }
+
+    static EventWaitHandle Open(string name) =>
+        EventWaitHandleAcl.OpenExisting(name, EventWaitHandleRights.Synchronize | EventWaitHandleRights.Modify);
 
     static void Restore(string script)
     {

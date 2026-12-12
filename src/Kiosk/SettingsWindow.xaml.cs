@@ -14,13 +14,25 @@ public partial class SettingsWindow : Window
     public SettingsWindow(KioskSettings settings)
     {
         InitializeComponent();
+        Height = Math.Min(Height, SystemParameters.WorkArea.Height);
         _settings = settings;
         HomeUrl.Text = settings.HomeUrl;
         ExtraDomains.Text = string.Join(Environment.NewLine, settings.ExtraDomains);
         IdleMinutes.Text = settings.IdleMinutes.ToString();
         ClearData.IsChecked = settings.ClearDataOnIdle;
         LockWindows.IsChecked = settings.LockWindows;
+        PageScale.Text = settings.PageScale.ToString();
         ShowPasswordHint();
+    }
+
+    /// <summary>Asks for administrator rights once, as the app opens.</summary>
+    public async void PrepareLocks()
+    {
+        if (!_settings.LockWindows) return;
+        StartButton.IsEnabled = false;
+        if (!await GuardClient.EnsureStartedAsync())
+            Say("Nie przyznano uprawnień administratora. Windows zapyta o nie ponownie przy starcie kiosku.");
+        StartButton.IsEnabled = true;
     }
 
     void ShowPasswordHint() => PasswordLabel.Text = _settings.HasPassword
@@ -41,6 +53,7 @@ public partial class SettingsWindow : Window
         var policy = UrlPolicy.Create(HomeUrl.Text, extras);
         if (policy is null) { Say("Podaj poprawny adres strony, np. sztukaobiektywu.pl"); return null; }
         if (!int.TryParse(IdleMinutes.Text, out var minutes) || minutes is < 0 or > 240) { Say("Czas bezczynności to liczba od 0 do 240."); return null; }
+        if (!int.TryParse(PageScale.Text, out var scale) || scale != 0 && scale is < 50 or > 200) { Say("Skala strony to 0 (automatycznie) albo liczba od 50 do 200."); return null; }
         var password = Password.Password;
         if (password.Length > 0 || PasswordRepeat.Password.Length > 0 || !_settings.HasPassword)
         {
@@ -52,6 +65,7 @@ public partial class SettingsWindow : Window
         _settings.HomeUrl = HomeUrl.Text.Trim();
         _settings.ExtraDomains = extras;
         _settings.IdleMinutes = minutes;
+        _settings.PageScale = scale;
         _settings.ClearDataOnIdle = ClearData.IsChecked == true;
         _settings.LockWindows = LockWindows.IsChecked == true;
         try { _settings.Save(App.SettingsPath); }
@@ -84,25 +98,21 @@ public partial class SettingsWindow : Window
 
         StartButton.IsEnabled = SaveButton.IsEnabled = false;
         Message.Visibility = Visibility.Collapsed;
-        KioskSession? session = null;
-        if (_settings.LockWindows)
+        var locked = _settings.LockWindows;
+        if (locked && !await GuardClient.LockAsync())
         {
-            session = await KioskSession.LockWindowsAsync();
-            if (session is null)
-            {
-                Say("Blokady Windows nie zostały włączone, więc kiosk nie wystartował. Podaj hasło administratora albo odznacz blokowanie.");
-                StartButton.IsEnabled = SaveButton.IsEnabled = true;
-                return;
-            }
+            Say("Blokady Windows nie zostały włączone, więc kiosk nie wystartował. Podaj hasło administratora albo odznacz blokowanie.");
+            StartButton.IsEnabled = SaveButton.IsEnabled = true;
+            return;
         }
 
         var kiosk = new KioskWindow(_settings, policy);
-        kiosk.Closed += (_, _) =>
+        kiosk.Closed += async (_, _) =>
         {
-            session?.Dispose();
-            StartButton.IsEnabled = SaveButton.IsEnabled = true;
             Show();
             Activate();
+            if (locked) await GuardClient.UnlockAsync();
+            StartButton.IsEnabled = SaveButton.IsEnabled = true;
         };
         Hide();
         kiosk.Show();

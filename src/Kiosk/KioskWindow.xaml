@@ -5,7 +5,7 @@
         FontFamily="{StaticResource Brand}" UseLayoutRounding="True"
         WindowStyle="None" ResizeMode="NoResize" WindowState="Maximized" Topmost="True" ShowInTaskbar="False">
   <DockPanel>
-    <Border DockPanel.Dock="Top" Height="64" Padding="14,0,18,0" BorderBrush="{StaticResource Gold}" BorderThickness="0,0,0,1">
+    <Border DockPanel.Dock="Top" Height="42" Padding="8,0,10,0" BorderBrush="{StaticResource Gold}" BorderThickness="0,0,0,1">
       <DockPanel LastChildFill="False">
         <Button x:Name="BackButton" Style="{StaticResource Tool}" Click="OnBack" ToolTip="Wstecz" IsEnabled="False">
           <Path Style="{StaticResource Icon}" Data="{StaticResource Icon.Back}"/>
@@ -19,12 +19,12 @@
         <Button Style="{StaticResource Tool}" Click="OnHome" ToolTip="Strona domowa">
           <Path Style="{StaticResource Icon}" Data="{StaticResource Icon.Home}"/>
         </Button>
-        <Button DockPanel.Dock="Right" Style="{StaticResource Tool}" Margin="18,0,0,0" Click="OnExit" ToolTip="Wyjście">
+        <Button DockPanel.Dock="Right" Style="{StaticResource Tool}" Margin="14,0,0,0" Click="OnExit" ToolTip="Wyjście">
           <Path Style="{StaticResource Icon}" Data="{StaticResource Icon.Exit}"/>
         </Button>
-        <StackPanel DockPanel.Dock="Right" VerticalAlignment="Center">
-          <TextBlock x:Name="Time" FontSize="22" FontWeight="Bold" TextAlignment="Right"/>
-          <TextBlock x:Name="Date" FontSize="12" Foreground="{StaticResource Muted}" TextAlignment="Right"/>
+        <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+          <TextBlock x:Name="Date" FontSize="13" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,12,0"/>
+          <TextBlock x:Name="Time" FontSize="17" FontWeight="Bold" VerticalAlignment="Center"/>
         </StackPanel>
       </DockPanel>
     </Border>
@@ -48,7 +48,7 @@
 
       <Grid x:Name="ExitPanel" Background="{StaticResource Ink}" Visibility="Collapsed">
         <StackPanel Width="340" VerticalAlignment="Center">
-          <Path Data="{StaticResource Icon.Signet}" Fill="{StaticResource GoldGradient}" Stretch="Uniform" Height="70"/>
+          <Image Source="Assets/watermark.png" Stretch="Uniform" Width="340" RenderOptions.BitmapScalingMode="HighQuality"/>
           <TextBlock Text="Wyjście z kiosku" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,18,0,0"/>
           <TextBlock Style="{StaticResource Label}" Text="Hasło administratora"/>
           <PasswordBox x:Name="ExitPassword" KeyDown="OnExitKey"/>

@@ -18,9 +18,9 @@ public partial class App : Application
         base.OnStartup(e);
 
         // Elevated helper: applies the Windows locks and undoes them when the kiosk ends.
-        if (e.Args is ["--guard", var sid, var aliveName, var readyName])
+        if (e.Args is ["--guard", var sid, var alive, var lockName, var unlock, var done, var ready])
         {
-            Shutdown(Guard.Run(sid, aliveName, readyName));
+            Shutdown(Guard.Run(sid, alive, lockName, unlock, done, ready));
             return;
         }
 
@@ -35,7 +35,12 @@ public partial class App : Application
 
         Native.SetTaskbarVisible(true); // in case an earlier run was killed
         var settings = new SettingsWindow();
-        settings.Closed += (_, _) => Shutdown();
+        settings.Closed += (_, _) =>
+        {
+            GuardClient.Close();
+            Shutdown();
+        };
         settings.Show();
+        settings.PrepareLocks();
     }
 }
