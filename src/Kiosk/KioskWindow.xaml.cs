@@ -33,6 +33,13 @@ public partial class KioskWindow : Window
           for (const name of ['showOpenFilePicker','showSaveFilePicker','showDirectoryPicker'])
             if (name in window) window[name] = () => Promise.reject(new DOMException('blocked', 'AbortError'));
           window.print = () => {};
+          // No scrollbars; wheel, touchpad, touch and arrow keys still scroll.
+          // An adopted sheet also works on pages that forbid inline styles.
+          const bars = new CSSStyleSheet();
+          bars.replaceSync('*{scrollbar-width:none!important}::-webkit-scrollbar{display:none!important}');
+          const hide = () => { if (!document.adoptedStyleSheets.includes(bars)) document.adoptedStyleSheets = [...document.adoptedStyleSheets, bars]; };
+          hide();
+          window.addEventListener('load', hide);
         })();
         """;
 

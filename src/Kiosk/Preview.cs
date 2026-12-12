@@ -34,6 +34,11 @@ static class Preview
             log.Add("home: " + core.Source);
             log.Add("page width in CSS pixels: " + await core.ExecuteScriptAsync("window.innerWidth"));
             Shot(kiosk, Path.Combine(folder, "kiosk.png"));
+            log.Add("scrollbar width: " + await core.ExecuteScriptAsync("window.innerWidth - document.documentElement.clientWidth"));
+            await core.ExecuteScriptAsync("window.scrollTo({top:600,behavior:'instant'})");
+            await Task.Delay(800);
+            log.Add("scrolled to: " + await core.ExecuteScriptAsync("window.scrollY"));
+            Shot(kiosk, Path.Combine(folder, "scrolled.png"));
 
             core.Navigate("https://example.com/");
             await Task.Delay(1200);
