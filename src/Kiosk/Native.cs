@@ -1,5 +1,6 @@
 using System.Runtime.InteropServices;
 using System.Text;
+using Kiosk.Core;
 
 namespace Kiosk;
 
@@ -19,6 +20,12 @@ static class Native
     [DllImport("kernel32.dll")] static extern uint GetCurrentThreadId();
     [DllImport("user32.dll")] static extern bool GetLastInputInfo(ref LastInput info);
     [DllImport("kernel32.dll")] static extern uint SetThreadExecutionState(uint flags);
+
+    [DllImport("kernel32.dll")] static extern bool GetSystemPowerStatus(out PowerStatus status);
+    [StructLayout(LayoutKind.Sequential)] struct PowerStatus { public byte AcLine, Flag, Percent, Saver; public uint LifeTime, FullLifeTime; }
+
+    public static Battery? Battery() =>
+        GetSystemPowerStatus(out var s) ? Kiosk.Core.Battery.From(s.AcLine, s.Flag, s.Percent) : null;
 
     [StructLayout(LayoutKind.Sequential)] struct LastInput { public uint Size; public uint Tick; }
 

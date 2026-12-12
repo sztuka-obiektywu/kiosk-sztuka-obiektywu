@@ -22,6 +22,17 @@
         <Button DockPanel.Dock="Right" Style="{StaticResource Tool}" Margin="14,0,0,0" Click="OnExit" ToolTip="Wyjście">
           <Path Style="{StaticResource Icon}" Data="{StaticResource Icon.Exit}"/>
         </Button>
+        <StackPanel x:Name="BatteryPanel" DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center"
+                    Margin="16,0,0,0" Visibility="Collapsed">
+          <Path x:Name="BatteryCharging" Data="{StaticResource Icon.Charging}" Fill="{StaticResource Gold}"
+                Stretch="Uniform" Height="13" Margin="0,0,5,0" ToolTip="Ładowanie"/>
+          <Border x:Name="BatteryShell" Width="28" Height="14" BorderThickness="1.5" CornerRadius="3" Padding="1.5"
+                  BorderBrush="{StaticResource Paper}">
+            <Rectangle x:Name="BatteryLevel" HorizontalAlignment="Left" RadiusX="1" RadiusY="1" Fill="{StaticResource Paper}"/>
+          </Border>
+          <Rectangle x:Name="BatteryTip" Width="2.5" Height="6" Fill="{StaticResource Paper}" VerticalAlignment="Center"/>
+          <TextBlock x:Name="BatteryText" FontSize="13" Margin="7,0,0,0" VerticalAlignment="Center"/>
+        </StackPanel>
         <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
           <TextBlock x:Name="Date" FontSize="13" Foreground="{StaticResource Muted}" VerticalAlignment="Center" Margin="0,0,12,0"/>
           <TextBlock x:Name="Time" FontSize="17" FontWeight="Bold" VerticalAlignment="Center"/>

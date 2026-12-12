@@ -38,6 +38,7 @@ static class Preview
             await Task.Delay(8000);
             var core = kiosk.Browser!.CoreWebView2;
             log.Add("home: " + core.Source);
+            log.Add("battery: " + (Native.Battery()?.ToString() ?? "none"));
             log.Add("page width in CSS pixels: " + await core.ExecuteScriptAsync("window.innerWidth"));
             Shot(kiosk, Path.Combine(folder, "kiosk.png"));
             log.Add("scrollbar width: " + await core.ExecuteScriptAsync("window.innerWidth - document.documentElement.clientWidth"));

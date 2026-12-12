@@ -207,6 +207,20 @@ public partial class KioskWindow : Window
         var now = DateTime.Now;
         Time.Text = now.ToString("HH:mm", Polish);
         Date.Text = now.ToString("dddd, d MMMM yyyy", Polish);
+        ShowBattery();
+    }
+
+    void ShowBattery()
+    {
+        var battery = Native.Battery();
+        BatteryPanel.Visibility = battery is null ? Visibility.Collapsed : Visibility.Visible;
+        if (battery is null) return;
+
+        var colour = (System.Windows.Media.Brush)FindResource(battery.IsLow ? "Danger" : "Paper");
+        BatteryShell.BorderBrush = BatteryTip.Fill = BatteryLevel.Fill = BatteryText.Foreground = colour;
+        BatteryLevel.Width = 22 * battery.Percent / 100.0; // 22 = room inside the shell
+        BatteryText.Text = $"{battery.Percent}%";
+        BatteryCharging.Visibility = battery.PluggedIn ? Visibility.Visible : Visibility.Collapsed;
     }
 
     async void OnTick(object? sender, EventArgs e)
