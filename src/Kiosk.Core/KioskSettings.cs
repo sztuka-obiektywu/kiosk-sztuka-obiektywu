@@ -8,9 +8,6 @@ public sealed class KioskSettings
     public string HomeUrl { get; set; } = "";
     public List<string> ExtraDomains { get; set; } = [];
     public int IdleMinutes { get; set; } = 5;
-    public bool ClearDataOnIdle { get; set; } = true;
-    public bool LockWindows { get; set; } = true;
-    public int PageScale { get; set; } // percent, 0 = automatic
     public string PasswordHash { get; set; } = "";
     public string PasswordSalt { get; set; } = "";
 

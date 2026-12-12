@@ -4,7 +4,7 @@
 Laptop z Windows udostępniony ludziom, na którym da się korzystać wyłącznie z jednej strony.
 
 ## Uzgodnione
-- Panel ustawień: strona domowa, dodatkowe domeny, czas bezczynności, czyszczenie danych, hasło administratora.
+- Panel ustawień: strona domowa, dodatkowe domeny, czas bezczynności, hasło administratora. Czyszczenie danych i blokady Windows są zawsze włączone.
 - Kiosk na pełnym ekranie: wstecz, dalej, odśwież, home; data i godzina; wyjście na hasło.
 - Tylko domena strony domowej (z subdomenami) i domeny dodatkowe. Bez PPM, skrótów, nowych okien, pobierania.
 - Po bezczynności (domyślnie 5 min) powrót na start.

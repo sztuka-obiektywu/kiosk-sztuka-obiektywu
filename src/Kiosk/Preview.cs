@@ -20,11 +20,17 @@ static class Preview
         try
         {
             Directory.CreateDirectory(folder);
-            var settings = new KioskSettings { HomeUrl = home, IdleMinutes = 0, ClearDataOnIdle = false };
+            var settings = new KioskSettings { HomeUrl = home, IdleMinutes = 0 };
             var panel = new SettingsWindow(settings);
             panel.Show();
             await Task.Delay(1500);
             Shot(panel, Path.Combine(folder, "settings.png"));
+            var scroller = (System.Windows.Controls.ScrollViewer)panel.FindName("Scroller");
+            log.Add($"settings height: {panel.ActualHeight}, hidden by scrolling: {scroller.ScrollableHeight}");
+            panel.SizeToContent = SizeToContent.Manual;
+            panel.Height = 420;
+            await Task.Delay(600);
+            Shot(panel, Path.Combine(folder, "settings-small.png"));
             panel.Hide();
 
             var kiosk = new KioskWindow(settings, UrlPolicy.Create(home, [])!, locked: false);

@@ -18,29 +18,47 @@
 
   <Style x:Key="Label" TargetType="TextBlock">
     <Setter Property="Foreground" Value="{StaticResource Muted}"/>
-    <Setter Property="FontSize" Value="13"/>
-    <Setter Property="Margin" Value="0,18,0,6"/>
+    <Setter Property="FontSize" Value="12"/>
+    <Setter Property="Margin" Value="0,10,0,4"/>
   </Style>
   <Style TargetType="TextBox">
     <Setter Property="Background" Value="{StaticResource Surface}"/>
     <Setter Property="Foreground" Value="{StaticResource Paper}"/>
     <Setter Property="CaretBrush" Value="{StaticResource Gold}"/>
     <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
-    <Setter Property="Padding" Value="10,9"/>
-    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="Padding" Value="8,5"/>
+    <Setter Property="FontSize" Value="13"/>
   </Style>
   <Style TargetType="PasswordBox">
     <Setter Property="Background" Value="{StaticResource Surface}"/>
     <Setter Property="Foreground" Value="{StaticResource Paper}"/>
     <Setter Property="CaretBrush" Value="{StaticResource Gold}"/>
     <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
-    <Setter Property="Padding" Value="10,9"/>
-    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="Padding" Value="8,5"/>
+    <Setter Property="FontSize" Value="13"/>
   </Style>
-  <Style TargetType="CheckBox">
-    <Setter Property="Foreground" Value="{StaticResource Paper}"/>
-    <Setter Property="FontSize" Value="14"/>
-    <Setter Property="Margin" Value="0,14,0,0"/>
+  <!-- A thin gold bar instead of the grey Windows one. -->
+  <Style TargetType="ScrollBar">
+    <Setter Property="Width" Value="6"/>
+    <Setter Property="MinWidth" Value="6"/>
+    <Setter Property="Background" Value="Transparent"/>
+    <Setter Property="Template">
+      <Setter.Value>
+        <ControlTemplate TargetType="ScrollBar">
+          <Track x:Name="PART_Track" IsDirectionReversed="True">
+            <Track.Thumb>
+              <Thumb>
+                <Thumb.Template>
+                  <ControlTemplate TargetType="Thumb">
+                    <Border Background="{StaticResource Gold}" CornerRadius="3" Margin="1,2" Opacity="0.7"/>
+                  </ControlTemplate>
+                </Thumb.Template>
+              </Thumb>
+            </Track.Thumb>
+          </Track>
+        </ControlTemplate>
+      </Setter.Value>
+    </Setter>
   </Style>
 
   <Style TargetType="Button">
@@ -48,8 +66,8 @@
     <Setter Property="Foreground" Value="{StaticResource Paper}"/>
     <Setter Property="BorderBrush" Value="{StaticResource Line}"/>
     <Setter Property="BorderThickness" Value="1"/>
-    <Setter Property="Padding" Value="20,11"/>
-    <Setter Property="FontSize" Value="15"/>
+    <Setter Property="Padding" Value="16,8"/>
+    <Setter Property="FontSize" Value="13"/>
     <Setter Property="Cursor" Value="Hand"/>
     <Setter Property="Template">
       <Setter.Value>

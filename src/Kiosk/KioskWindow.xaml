@@ -48,7 +48,7 @@
 
       <Grid x:Name="ExitPanel" Background="{StaticResource Ink}" Visibility="Collapsed">
         <StackPanel Width="340" VerticalAlignment="Center">
-          <Image Source="Assets/watermark.png" Stretch="Uniform" Width="340" RenderOptions.BitmapScalingMode="HighQuality"/>
+          <Image Source="Assets/watermark.png" Stretch="Uniform" Width="170" HorizontalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
           <TextBlock Text="Wyjście z kiosku" FontSize="26" FontWeight="Bold" HorizontalAlignment="Center" Margin="0,18,0,0"/>
           <TextBlock Style="{StaticResource Label}" Text="Hasło administratora"/>
           <PasswordBox x:Name="ExitPassword" KeyDown="OnExitKey"/>

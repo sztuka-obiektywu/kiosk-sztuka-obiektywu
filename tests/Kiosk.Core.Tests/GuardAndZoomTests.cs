@@ -5,14 +5,12 @@ namespace Kiosk.Core.Tests;
 public class PageZoomTests
 {
     [Theory]
-    [InlineData(1280, 0, 0.8333)]   // 1920 px laptop at 150% Windows scaling
-    [InlineData(1366, 0, 0.8893)]
-    [InlineData(1920, 0, 1.0)]      // never enlarges on its own
-    [InlineData(400, 0, 0.5)]
-    [InlineData(1280, 75, 0.75)]    // a chosen percentage wins
-    [InlineData(1920, 125, 1.25)]
-    public void Keeps_the_page_in_desktop_width(double width, int percent, double expected) =>
-        Assert.Equal(expected, PageZoom.For(width, percent), 3);
+    [InlineData(1280, 0.8333)]   // 1920 px laptop at 150% Windows scaling
+    [InlineData(1366, 0.8893)]
+    [InlineData(1920, 1.0)]      // never enlarges
+    [InlineData(400, 0.5)]
+    public void Keeps_the_page_in_desktop_width(double width, double expected) =>
+        Assert.Equal(expected, PageZoom.For(width), 3);
 }
 
 public sealed class GuardLoopTests : IDisposable

@@ -6,7 +6,7 @@
     <ImplicitUsings>enable</ImplicitUsings>
     <UseWPF>true</UseWPF>
     <AssemblyName>KioskSztukaObiektywu</AssemblyName>
-    <Version>1.1.1</Version>
+    <Version>1.2.0</Version>
     <Product>Kiosk Sztuka Obiektywu</Product>
     <Company>Sztuka Obiektywu</Company>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>

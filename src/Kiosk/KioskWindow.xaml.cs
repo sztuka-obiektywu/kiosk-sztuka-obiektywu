@@ -94,7 +94,7 @@ public partial class KioskWindow : Window
         _tick.Start();
     }
 
-    /// <summary>A fresh browser control: an empty history, and optionally no cookies or logins.</summary>
+    /// <summary>A fresh browser control: no history, cookies or logins.</summary>
     async Task OpenBrowserAsync()
     {
         if (_opening) return;
@@ -110,7 +110,7 @@ public partial class KioskWindow : Window
             BrowserHost.Children.Add(view);
             await view.EnsureCoreWebView2Async(_environment);
             var core = view.CoreWebView2;
-            if (_settings.ClearDataOnIdle) await core.Profile.ClearBrowsingDataAsync();
+            await core.Profile.ClearBrowsingDataAsync(); // no cookies, logins or history from before
             await ConfigureAsync(core);
             view.SizeChanged += (_, _) => ApplyZoom(view);
             core.NavigationCompleted += (_, _) => ApplyZoom(view);
@@ -128,7 +128,7 @@ public partial class KioskWindow : Window
 
     void ApplyZoom(WebView2 view)
     {
-        if (view.ActualWidth > 0) view.ZoomFactor = PageZoom.For(view.ActualWidth, _settings.PageScale);
+        if (view.ActualWidth > 0) view.ZoomFactor = PageZoom.For(view.ActualWidth);
     }
 
     async Task ConfigureAsync(CoreWebView2 core)

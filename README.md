@@ -17,18 +17,20 @@ Wymagany jest Microsoft Edge WebView2 Runtime (jest w Windows 11 i w zaktualizow
 1. Wpisz adres strony domowej i hasło administratora kiosku.
 2. Windows pyta o hasło administratora komputera raz, przy otwarciu aplikacji. Potem możesz
    uruchamiać i zamykać kiosk bez kolejnych pytań.
+   Bez tego hasła kiosk się nie uruchomi.
 3. Żeby wyjść, kliknij ikonę wyjścia w prawym górnym rogu i podaj hasło kiosku.
 
 ## Pierwszy test na nowym laptopie
 
-1. Odznacz **Blokuj ustawienia Windows**, uruchom kiosk i sprawdź, że umiesz z niego wyjść.
-2. Dopiero potem włącz blokowanie i sprawdź ekran Ctrl+Alt+Del oraz klawisze Windows.
+1. Uruchom kiosk i sprawdź, że umiesz z niego wyjść hasłem.
+2. Sprawdź ekran Ctrl+Alt+Del oraz klawisze Windows.
+3. Gdyby nie dało się wyjść, przytrzymaj przycisk zasilania i uruchom laptop ponownie.
 
 ## Co jest zablokowane
 
 - Inne domeny, nowe okna, pobieranie, drukowanie, wybór plików, prawy przycisk myszy.
 - Klawisze Windows, skróty z Ctrl i Alt, klawisze F, Esc, Print Screen. Polskie znaki (prawy Alt) działają.
-- Z włączonym blokowaniem: Menedżer zadań, Windows+L, wylogowanie, przełączanie użytkownika,
+- Menedżer zadań, Windows+L, wylogowanie, przełączanie użytkownika,
   zmiana hasła i gesty od krawędzi ekranu.
 
 ## Czego nie da się zablokować
